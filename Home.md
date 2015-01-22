@@ -1,6 +1,32 @@
  [GeoNames.jp](http://geonames.jp/) の目的は日本の地名に永続的な URI を付与することです。
 
-## 1. Resource URI
+## 1. 設計方針
+GeoNames.jp では地名に対して二種類の URI を用意します。ひとつは「地名のさす概念そのものの URI」です。もうひとつは「地名に関して説明した文書の URI」です。この文書では前者を Resource  URI 、後者を Document URI と呼びます。
+
+なお、本家 GeoNames.org ではこの考え方を [Concept vs Document](https://geonames.wordpress.com/2006/10/21/semantic-web-concept-vs-document/) という用語で整理しており、以下のような形式の二種類の URI を付与しています。
+
+1. <http://sws.geonames.org/2950159/>
+2. <http://sws.geonames.org/2950159/about.rdf>
+
+[1] は地名の指す概念そのものを指す URI、
+[2] はそれに関するドキュメントの URI となっています。
+
+GeoNames.jp ではこれに対応して以下のような URI を提供しています。
+
+1. <http://geonames.jp/resource/東京都>
+2. <http://geonames.jp/resource/東京都/about>
+
+
+本家 GeoNames.org との違いは、URI に地名文字列がそのまま含まれていること、ドキュメント URI の接尾辞が about.rdf から about に変更されていることが挙げられます。
+
+* 既存の日本語データに含まれる日本語地名を簡単に URI 化することを狙っています。ただし、表記ゆれ・省略名・曖昧さに対する対策が必要になります
+* RDF に限らないデータ提供(JSON や CSV など)やコンテンツ提供 (HTML) を視野にいれた設計です。[Cool URIs don't change](http://www.w3.org/Provider/Style/URI.html)  の作法に従って拡張子を取り除いています。
+
+
+
+
+
+## 2. Resource URI
 
 GeoNames.jp では任意の日本語地名の接頭辞として **http://geonames.jp/resource/** を追加することで、
 その地名を Resource URI として取り扱います。
@@ -99,7 +125,7 @@ URI リストのフォーマットは Content Negotiation によって決定さ�
 
 
 
-## 2. Document URI
+## 3. Document URI
 
 GeoNames.jp では正式名の URI の末尾に **/about** を追加することで、
 地名に関するドキュメントやデータを出力します。
@@ -120,6 +146,18 @@ GeoNames.jp では正式名の URI の末尾に **/about** を追加すること
 * application/json
 * application/rdf+xml
 * application/ld+json
+
+## 4. Ontology
+
+GeoNames.jp の出力する RDF は、 [GeoNames.org のオントロジー](http://www.geonames.org/ontology/documentation.html) を踏襲したものになります。
+独自の語彙などは定義していません。
+
+ToDo : マッピングの実例解説
+
+
+
+
+
 
 
 
