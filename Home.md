@@ -1,6 +1,6 @@
 # Geonames.jp
 
-![トップページ](img/Home.png)
+![トップページ](wiki/img/Home.png)
 
 
 
