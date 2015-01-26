@@ -35,7 +35,6 @@ GeoNames.jp では任意の日本語地名の接頭辞として **http://geoname
 * <http://geonames.jp/resource/東京都世田谷区三軒茶屋一丁目>
 * <http://geonames.jp/resource/世田谷区>
 * <http://geonames.jp/resource/銀座>
-* <http://geonames.jp/resource/アメリカ>
 
 これらの URI には Web ブラウザやクローラー、各種の HTTP Client などで
 実際にリクエストを送信することが可能です。
