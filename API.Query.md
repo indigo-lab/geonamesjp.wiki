@@ -29,26 +29,38 @@ Status  | Status Code | Response Body
 
 ## 実行例
 
-* <http://geonames.jp/api/v1/query/三軒茶屋1>
+### example 200
 
-一件にヒットする事例です。Status Code 200 とともに以下のテキストが返ります。
+一件にヒットする事例です。Status Code 200 とともにテキストが返ります。
+
+**Query** <http://geonames.jp/api/v1/query/三軒茶屋1>
 
     http://geonames.jp/resource/東京都世田谷区三軒茶屋一丁目
 
+* 都道府県郡市区町村名など上位で省略されているものが補完されます
+* 丁目番号として認識できる数字が付与されている場合には、○○丁目 のように展開されます
+* 大字・町丁目以下の地名・番号については取り除かれます
 
-* <http://geonames.jp/api/v1/query/伊達市>
 
 
-複数にヒットする事例です。Status Code 300 とともに以下のテキストが返ります。
+### example 300
+
+複数にヒットする事例です。Status Code 300 とともにテキストが返ります。
+
+**Query** <http://geonames.jp/api/v1/query/伊達市>
 
     http://geonames.jp/resource/北海道伊達市 http://geonames.jp/resource/福島県伊達市
 
 
-* <http://geonames.jp/api/v1/query/アメリカ>
+### example 404
 
-ヒットしない事例です。Status Code 404 とともに以下のテキストが返ります。
+ヒットしない事例です。Status Code 404 とともにテキストが返ります。
 
+**Query** <http://geonames.jp/api/v1/query/アメリカ>
+    
     http://geonames.jp/resource/
+
+
 
 
 ## FAQ
@@ -70,7 +82,6 @@ GeoNames.jp の提供範囲については <https://github.com/indigo-lab/geonam
 * <http://geonames.jp/api/v1/query/北海道函館市八幡町>
 * <http://geonames.jp/api/v1/query/函館市八幡町>
 * <http://geonames.jp/api/v1/query/北海道八幡町>
-
 
 
 
