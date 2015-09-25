@@ -25,6 +25,8 @@ Status  | Status Code | Response Body
 ヒット(複数) | 300 Multiple Choices | スペースで区切られた複数の URL
 ヒットしない  | 404 Not Found | <http://geonames.jp/resource/> (固定値)
 
+* Content Type は **text/plain;charset=UTF-8** で固定です。
+
 ## 実行例
 
 * <http://geonames.jp/api/v1/query/三軒茶屋1>
@@ -49,6 +51,28 @@ Status  | Status Code | Response Body
     http://geonames.jp/resource/
 
 
-## Tips
+## FAQ
 
-* ToDo
+### Q. 実在する地名でクエリーを実行したのに 404 エラーが返る
+
+実在の地名であっても、 GeoNames.jp の提供範囲外の地名の場合には 404 エラーとなります。
+GeoNames.jp の提供範囲については <https://github.com/indigo-lab/geonamesjp/wiki/FAQ> をご覧ください。
+
+### Q. Status Code 300 で大量の地名が返ってくる
+
+たとえば以下のようなクエリーを実行すると、100件弱の URL が返ってきます。
+これは実際に日本中に **八幡町** という地名が存在し、GeoNames.jp に収録されているからです。
+
+* <http://geonames.jp/api/v1/query/八幡町>
+
+より絞り込まれたクエリー結果を得るためには、以下のように市区町村名や都道府県名を補完するのが効果的です。
+
+* <http://geonames.jp/api/v1/query/北海道函館市八幡町>
+* <http://geonames.jp/api/v1/query/函館市八幡町>
+* <http://geonames.jp/api/v1/query/北海道八幡町>
+
+
+
+
+
+
